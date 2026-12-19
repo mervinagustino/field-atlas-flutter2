@@ -1,0 +1,31 @@
+# This workflow uses actions that are not certified by GitHub.
+# They are provided by a third-party and are governed by
+# separate terms of service, privacy policy, and support
+# documentation.
+
+- name: Set up Flutter
+  uses: subosito/flutter-action@v2
+  with:
+    channel: stable
+    cache: true
+
+- name: Verify Bluetooth plugin
+  working-directory: field_atlas_flutter
+  run: |
+    test -f packages/bluetooth_serial_android/pubspec.yaml
+
+- name: Resolve dependencies
+  working-directory: field_atlas_flutter
+  run: flutter pub get
+
+- name: Analyze Flutter
+  working-directory: field_atlas_flutter
+  run: flutter analyze
+
+- name: Run tests
+  working-directory: field_atlas_flutter
+  run: flutter test
+
+- name: Build release APK
+  working-directory: field_atlas_flutter
+  run: flutter build apk --release
